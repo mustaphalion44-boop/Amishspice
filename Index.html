@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amish Spice Hub</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+
+  /* Background image */
+  background: url('https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da') no-repeat center center/cover;
+}
+
+/* Dark overlay */
+body::before {
+  content: "";
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: rgba(0,0,0,0.7);
+  z-index:-1;
+}
+
+header {
+  text-align: center;
+  padding: 20px;
+  background: rgba(0,0,0,0.6);
+}
+
+header h1 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.welcome {
+  text-align: center;
+  padding: 20px;
+  font-size: 18px;
+}
+
+.contact a {
+  display: inline-block;
+  margin: 5px;
+  padding: 10px;
+  background: green;
+  color: white;
+  border-radius: 5px;
+  text-decoration: none;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+  gap: 10px;
+  padding: 10px;
+}
+
+.card {
+  background: rgba(0,0,0,0.8);
+  padding: 10px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+button {
+  background: #22c55e;
+  border: none;
+  padding: 8px;
+  margin-top: 5px;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.admin-btn {
+  display:block;
+  margin:20px auto;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Amish Spice Hub</h1>
+  <p>Nima, Accra</p>
+
+  <div class="contact">
+    <a href="https://wa.me/233507392725">💬 WhatsApp</a>
+    <a href="tel:+233507392725">📞 Call 1</a>
+    <a href="tel:+233546863422">📞 Call 2</a>
+  </div>
+</header>
+
+<div class="welcome">
+  Welcome to Amish Spice Hub 🌶️<br>
+  Your one-stop shop for Onga, Remi, Kivo, Ghana pepper spices, perfumes, and more.<br>
+  Browse below and order easily via WhatsApp.
+</div>
+
+<div class="products" id="products"></div>
+
+<button class="admin-btn" onclick="adminLogin()">Admin</button>
+
+<script>
+let password = "12345678";
+
+let products = [
+  {name:"Onga Spice", price:10},
+  {name:"Remi Spice", price:12},
+  {name:"Kivo Spice", price:15},
+  {name:"Samu Spice", price:13},
+  {name:"Ghana Pepper Mix", price:20},
+  {name:"Six Flowers Perfume", price:25},
+  {name:"Breast Enhancer", price:50},
+  {name:"Hip Enhancer", price:55}
+];
+
+function showProducts(){
+  let html = "";
+  products.forEach(p=>{
+    html += `
+      <div class="card">
+        <h3>${p.name}</h3>
+        <p>₵ ${p.price}</p>
+        <a href="https://wa.me/233507392725?text=I want ${p.name}">
+          <button>Order</button>
+        </a>
+      </div>
+    `;
+  });
+  document.getElementById("products").innerHTML = html;
+}
+
+showProducts();
+
+function adminLogin(){
+  let pass = prompt("Enter admin password");
+
+  if(pass === password){
+    products.forEach(p=>{
+      let newPrice = prompt(`New price for ${p.name}`, p.price);
+      if(newPrice) p.price = newPrice;
+    });
+
+    showProducts();
+    alert("Prices updated!");
+  } else {
+    alert("Wrong password");
+  }
+}
+</script>
+
+</body>
+</html>

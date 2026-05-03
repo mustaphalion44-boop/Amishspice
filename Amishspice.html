@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Amish Spice Hub · Nima Market</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+    body {
+      background: #fef9e7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 1rem;
+    }
+    .container {
+      max-width: 600px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2.5rem;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.08);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #f0e4c8;
+    }
+    .header {
+      background: linear-gradient(135deg, #b45309, #92400e);
+      color: white;
+      padding: 1.8rem 1.2rem 1.2rem;
+      text-align: center;
+      position: relative;
+    }
+    .header h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+      margin-bottom: 0.3rem;
+    }
+    .header .sub {
+      font-size: 1rem;
+      opacity: 0.9;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .location {
+      background: rgba(255,255,255,0.2);
+      border-radius: 2rem;
+      padding: 0.3rem 1.2rem;
+      font-weight: 500;
+      backdrop-filter: blur(4px);
+    }
+    .contact-bar {
+      background: #fef3c7;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid #fde68a;
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .contact-bar a {
+      text-decoration: none;
+      color: #78350f;
+      background: white;
+      padding: 0.4rem 1rem;
+      border-radius: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      transition: 0.2s;
+    }
+    .contact-bar a:hover {
+      background: #fbbf24;
+      color: #3b2000;
+    }
+    .scrolling-section {
+      background: #fffaf0;
+      padding: 1rem 0.5rem 0.8rem;
+    }
+    .scroll-title {
+      font-weight: 600;
+      margin-left: 1rem;
+      color: #5c3d1e;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 0.8rem;
+    }
+    .scroll-container {
+      display: flex;
+      overflow-x: auto;
+      gap: 1rem;
+      padding: 0.5rem 1rem 1rem;
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #d4a373 #fae8c8;
+    }
+    .scroll-container::-webkit-scrollbar {
+      height: 5px;
+      background: #fae8c8;
+      border-radius: 10px;
+    }
+    .scroll-container::-webkit-scrollbar-thumb {
+      background: #b45309;
+      border-radius: 10px;
+    }
+    .product-card {
+      min-width: 150px;
+      max-width: 170px;
+      background: white;
+      border-radius: 1.5rem;
+      padding: 1rem 0.7rem;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border: 1px solid #fbebc8;
+      flex-shrink: 0;
+    }
+    .product-emoji {
+      font-size: 2.5rem;
+      margin-bottom: 0.4rem;
+    }
+    .product-name {
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: #3f2a14;
+      margin: 0.3rem 0;
+    }
+    .product-price {
+      background: #fef3c7;
+      padding: 0.25rem 0.9rem;
+      border-radius: 2rem;
+      font-weight: bold;
+      color: #92400e;
+      font-size: 1rem;
+      margin-top: 0.3rem;
+    }
+    .admin-panel {
+      background: #f5f0e6;
+      margin: 0.8rem 1rem 1.2rem;
+      padding: 1.2rem;
+      border-radius: 1.8rem;
+      border: 1px dashed #c4a27a;
+    }
+    .admin-title {
+      font-weight: 700;
+      color: #4a3000;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-bottom: 1rem;
+    }
+    .admin-input {
+      width: 100%;
+      padding: 0.8rem;
+      border: 1px solid #d4a373;
+      border-radius: 2rem;
+      margin: 0.4rem 0 0.8rem;
+      background: white;
+      font-size: 0.9rem;
+    }
+    .price-change-row {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.8rem 0;
+    }
+    select, .admin-btn {
+      padding: 0.7rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #c09a6b;
+      background: white;
+      font-weight: 500;
+      flex: 1;
+      min-width: 100px;
+    }
+    .admin-btn {
+      background: #b45309;
+      color: white;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 4px 10px rgba(180,83,9,0.2);
+    }
+    .admin-btn:hover {
+      background: #78350f;
+    }
+    .whatsapp-float {
+      background: #25D366;
+      color: white;
+      border-radius: 2.5rem;
+      padding: 0.7rem 1.4rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0.5rem 0;
+    }
+    .footer-note {
+      text-align: center;
+      font-size: 0.8rem;
+      color: #8b6f47;
+      margin: 0.5rem 0 1.5rem;
+    }
+    hr {
+      border: 0.5px solid #eed9b0;
+      margin: 0.5rem 1rem;
+    }
+    .price-disclaimer {
+      font-size: 0.7rem;
+      margin-top: 0.3rem;
+      color: #5e503a;
+    }
+    button:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <h1>🌶️ Amish Spice Hub</h1>
+    <div class="sub">
+      <span class="location">📍 Nima Market, Accra</span>
+    </div>
+  </div>
+
+  <div class="contact-bar">
+    <a href="tel:+233507392725"><span>📞</span> 050 739 2725</a>
+    <a href="tel:+233546863422"><span>📞</span> 054 686 3422</a>
+    <a href="https://wa.me/233507392725" target="_blank" class="whatsapp-float" style="background:#25D366; color:white; padding:0.3rem 1rem;">💬 WhatsApp</a>
+  </div>
+
+  <!-- Scrolling product showcase -->
+  <div class="scrolling-section">
+    <div class="scroll-title">✨ <span>Swipe to browse spices & more</span></div>
+    <div class="scroll-container" id="productScrollContainer">
+      <!-- products will be rendered dynamically with JS -->
+    </div>
+    <div class="price-disclaimer" style="margin-left:1rem;">⭐ prices updated · admin can edit below</div>
+  </div>
+
+  <hr>
+  
+  <!-- Admin area for price changes -->
+  <div class="admin-panel">
+    <div class="admin-title">🔐 Admin Price Update</div>
+    <input type="password" id="adminPassword" class="admin-input" placeholder="Enter admin password" maxlength="20">
+    <div class="price-change-row">
+      <select id="productSelect">
+        <option value="">-- Select product --</option>
+      </select>
+      <input type="number" id="newPriceInput" class="admin-input" placeholder="New price (GHS)" step="0.5" min="0" style="margin:0;">
+    </div>
+    <button id="updatePriceBtn" class="admin-btn">✅ Update Price</button>
+    <button id="changePasswordBtn" class="admin-btn" style="background:#4a3000; margin-top:0.5rem;">🔁 Change Password (SMS code)</button>
+    <div style="font-size:0.7rem; margin-top:0.4rem; color:#5e3b1a;">Current admin pass: 12345678 (demo)</div>
+    <div id="adminMessage" style="margin-top:0.5rem; font-weight:500; color:#92400e;"></div>
+  </div>
+  
+  <div class="footer-note">
+    🛍️ Amish Spice Hub · Nima Market · breast/hip enhancers, Six Flowers perfume, Onga, Remi, Samu, Kivo & more.
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ----- PRODUCT DATABASE (current market prices ~ GHS) -----
+    const products = [
+      { id: 'onga', name: 'Onga Spice', emoji: '🧅', price: 12.5 },
+      { id: 'remi', name: 'Remi Spice', emoji: '🍛', price: 10.0 },
+      { id: 'ghana_pepper', name: 'Ghana Pepper Spice', emoji: '🌶️', price: 8.5 },
+      { id: 'kivo', name: 'Kivo Spice', emoji: '🧂', price: 14.0 },
+      { id: 'sixflowers', name: 'Six Flowers Perfume', emoji: '🌸', price: 25.0 },
+      { id: 'samu', name: 'Samu Spice', emoji: '🍲', price: 9.5 },
+      { id: 'lady_hip', name: 'Ladies Hip Enhancer', emoji: '🍑', price: 35.0 },
+      { id: 'lady_breast', name: 'Breast Enhancer', emoji: '💖', price: 38.0 }
+    ];
+
+    // Default admin password (in real scenario, store securely; here frontend demo)
+    let ADMIN_PASSWORD = "12345678";
+    const ADMIN_PHONE = "+233507392725"; // for simulated SMS code
+
+    // DOM elements
+    const scrollContainer = document.getElementById('productScrollContainer');
+    const productSelect = document.getElementById('productSelect');
+    const adminPasswordInput = document.getElementById('adminPassword');
+    const newPriceInput = document.getElementById('newPriceInput');
+    const updatePriceBtn = document.getElementById('updatePriceBtn');
+    const changePasswordBtn = document.getElementById('changePasswordBtn');
+    const adminMessageDiv = document.getElementById('adminMessage');
+
+    // Helper to render scrolling products
+    function renderScrollProducts() {
+      if (!scrollContainer) return;
+      scrollContainer.innerHTML = '';
+      products.forEach(prod => {
+        const card = document.createElement('div');
+        card.className = 'product-card';
+        card.innerHTML = `
+          <div class="product-emoji">${prod.emoji}</div>
+          <div class="product-name">${prod.name}</div>
+          <div class="product-price">GH₵ ${prod.price.toFixed(2)}</div>
+        `;
+        scrollContainer.appendChild(card);
+      });
+    }
+
+    // Populate select dropdown for admin
+    function populateSelect() {
+      if (!productSelect) return;
+      productSelect.innerHTML = '<option value="">-- Select product --</option>';
+      products.forEach(prod => {
+        const option = document.createElement('option');
+        option.value = prod.id;
+        option.textContent = `${prod.name} (GH₵ ${prod.price.toFixed(2)})`;
+        productSelect.appendChild(option);
+      });
+    }
+
+    // Update UI after price change
+    function refreshUI() {
+      renderScrollProducts();
+      populateSelect();
+    }
+
+    // Show temporary message in admin area
+    function setAdminMessage(text, isGood = true) {
+      if (adminMessageDiv) {
+        adminMessageDiv.textContent = text;
+        adminMessageDiv.style.color = isGood ? '#2d5a27' : '#a13d3d';
+        setTimeout(() => {
+          if (adminMessageDiv) adminMessageDiv.textContent = '';
+        }, 4000);
+      }
+    }
+
+    // Verify admin password
+    function isAdminPasswordValid(inputPass) {
+      return inputPass === ADMIN_PASSWORD;
+    }
+
+    // Update price logic
+    function handleUpdatePrice() {
+      const password = adminPasswordInput.value.trim();
+      if (!password) {
+        setAdminMessage('Enter admin password first.', false);
+        return;
+      }
+      if (!isAdminPasswordValid(password)) {
+        setAdminMessage('❌ Incorrect admin password.', false);
+        return;
+      }
+
+      const selectedId = productSelect.value;
+      if (!selectedId) {
+        setAdminMessage('Please select a product.', false);
+        return;
+      }
+
+      const newPriceRaw = newPriceInput.value.trim();
+      if (newPriceRaw === '') {
+        setAdminMessage('Enter a new price.', false);
+        return;
+      }
+      const newPrice = parseFloat(newPriceRaw);
+      if (isNaN(newPrice) || newPrice < 0) {
+        setAdminMessage('Invalid price. Use positive numbers.', false);
+        return;
+      }
+
+      // Find product and update
+      const product = products.find(p => p.id === selectedId);
+      if (product) {
+        product.price = newPrice;
+        refreshUI();
+        setAdminMessage(`✅ ${product.name} updated to GH₵ ${newPrice.toFixed(2)}`, true);
+        newPriceInput.value = '';
+        adminPasswordInput.value = ''; // clear password after successful action for safety
+        productSelect.value = '';
+      } else {
+        setAdminMessage('Product not found.', false);
+      }
+    }
+
+    // Simulate change password: send code to phone (demo alert)
+    function handleChangePassword() {
+      const currentPass = adminPasswordInput.value.trim();
+      if (!currentPass) {
+        setAdminMessage('Enter current password to change.', false);
+        return;
+      }
+      if (!isAdminPasswordValid(currentPass)) {
+        setAdminMessage('❌ Current password wrong.', false);
+        return;
+      }
+
+      // Generate a fake 6-digit code
+      const fakeCode = Math.floor(100000 + Math.random() * 900000).toString();
+      // In real app, send SMS via API. Here we simulate with alert and prompt.
+      alert(`📱 SIMULATION: Verification code sent to ${ADMIN_PHONE}\nCode: ${fakeCode} (demo)`);
+      
+      const userCode = prompt(`Enter the 6-digit code sent to ${ADMIN_PHONE}:`);
+      if (userCode === fakeCode) {
+        const newPassword = prompt('Enter new admin password (min 4 chars):');
+        if (newPassword && newPassword.length >= 4) {
+          ADMIN_PASSWORD = newPassword;
+          setAdminMessage('🔐 Password changed successfully!', true);
+          adminPasswordInput.value = '';
+          alert('Admin password updated. Remember it!');
+        } else {
+          setAdminMessage('Password too short or cancelled.', false);
+        }
+      } else {
+        setAdminMessage('❌ Invalid verification code.', false);
+      }
+    }
+
+    // Attach event listeners
+    if (updatePriceBtn) {
+      updatePriceBtn.addEventListener('click', handleUpdatePrice);
+    }
+    if (changePasswordBtn) {
+      changePasswordBtn.addEventListener('click', handleChangePassword);
+    }
+
+    // Optional: allow pressing Enter in password field
+    if (adminPasswordInput) {
+      adminPasswordInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          handleUpdatePrice();
+        }
+      });
+    }
+
+    // Initial render
+    renderScrollProducts();
+    populateSelect();
+
+    // Expose for debugging (optional)
+    console.log('🌶️ Amish Spice Hub ready. Admin pass (initial): 12345678');
+  })();
+</script>
+</body>
+</html>
